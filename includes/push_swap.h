@@ -66,7 +66,7 @@ void	complex_sort(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
 void	medium_sort(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
 
 // optimized rotations functions
-void	rotate_b(t_stack **stack_b, int to_find, t_bench *bench);
+void	rotate_b(t_stack **stack_b, int to_find1, int to_find2, t_bench *bench);
 void	rotate_a(t_stack **stack_a, int min, int size_bucket, t_bench *bench);
 
 // Select right algo functions

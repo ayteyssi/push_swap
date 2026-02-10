@@ -40,36 +40,23 @@ static int	find_min(t_stack *stack)
 	return (min);
 }
 
-static void	create_bucket(t_stack **stack_a, t_stack **stack_b,
-	int size_bucket, t_bench *bench)
-{
-	int	min;
-	int	found_nbs;
-
-	found_nbs = 0;
-	min = find_min(*stack_a);
-	while (found_nbs < size_bucket)
-	{
-		if ((*stack_a)->nb >= min && (*stack_a)->nb <= min + size_bucket - 1)
-		{
-			found_nbs++;
-			pb(stack_a, stack_b, bench->print, bench);
-		}
-		rotate_a(stack_a, min, size_bucket, bench);
-	}
-}
-
 static void	create_buckets(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	int	size_buckets;
+	int	min;
 
 	size_buckets = ft_sqrt(ft_lstsize(*stack_a)) * 2;
-	while (ft_lstsize(*stack_a) > size_buckets)
+	min = find_min(*stack_a);
+	while (*stack_a)
 	{
-		create_bucket(stack_a, stack_b, size_buckets, bench);
+		if ((*stack_a)->nb >= min && (*stack_a)->nb <= min + size_buckets - 1)
+		{
+			pb(stack_a, stack_b, bench->print, bench);
+			if (*stack_a && (*stack_b)->nb == min)
+				min = find_min(*stack_a);
+		}
+		rotate_a(stack_a, min, size_buckets, bench);
 	}
-	while ((*stack_a))
-		pb(stack_a, stack_b, bench->print, bench);
 }
 
 void	medium_sort(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
@@ -80,12 +67,17 @@ void	medium_sort(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 	create_buckets(stack_a, stack_b, bench);
 	while (*stack_b)
 	{
-		if ((*stack_b)->nb == to_find)
+		if ((*stack_b)->nb == to_find || (*stack_b)->nb == to_find - 1)
 		{
 			pa(stack_a, stack_b, bench->print, bench);
-			to_find--;
+			if ((*stack_a)->next && (*stack_a)->nb == to_find
+				&& (*stack_a)->next->nb == to_find - 1)
+				sa(stack_a, bench->print, bench);
+			if ((*stack_a)->nb == to_find || ((*stack_a)->next
+					&& (*stack_a)->next->nb == to_find))
+				to_find = (*stack_a)->nb - 1;
 		}
-		if (*stack_b && (*stack_b)->nb != to_find)
-			rotate_b(stack_b, to_find, bench);
+		else if (*stack_b)
+			rotate_b(stack_b, to_find, -1, bench);
 	}
 }

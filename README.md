@@ -148,7 +148,7 @@ The Selection sort is a sorting algorithm that easily applies to `push_swap`. It
 
 **Sorting logic :**
 
-Pushes every element of the stack A into the stack B. Then searches for the highest element in B, to push it in A. When pushed, it then searches for the second-highest element, ect... Until the stack B is empty. Moreover, some optimizations are implemented for rotations (`rb`/`rrb`), and if the searched element - 1 is found (pushing it to A, then executing `sa` when the element itself is found and pushed).
+Pushes every element of the stack A into the stack B. Then pushes the elements in B, starting by filling the middle, to the extremities. Moreover, some optimizations are implemented for rotations (`rb`/`rrb`), and if the top searched element - 1 is found (pushing it to A, then executing `sa` when the element itself is found and pushed).
 
 ---
 
@@ -172,7 +172,7 @@ The Radix isn't the most optimized complex algorithm for `push_swap` in terms of
 
 At start, the highest number, which is the number with the highest "binary length", is searched. It's "binary length" (4 == 100(binary) so it's "length" is 3) is then used to know how many times the function should loop onto the sequence of numbers in A. This is a "LSD" Radix, which implies that it will start by observing the *Least Significant Bit* (meaning the first, reading from right to left). 
 
-The first bit of the element at the top of A will then be observed. If it is a 1, the element will rotate to the bottom of A (`ra`). In the other case (the bit is 0), the element will be pushed to B (`pb`). And every number will be observed and treated this way. Once they've all been processed. The elements in B will be pushed back to A. Then the same operations will be executed on the second least significant bit (the second, reading from right to left). And ect.. Until the last bit of the number with the highest "binary length" is processed. 
+The first bit of the element at the top of A will then be observed. If it is a 1, the element will rotate to the bottom of A (`ra`). In the other case (the bit is 0), the element will be pushed to B (`pb`). And every number will be observed and treated this way. Once they've all been processed. The elements in B will be pushed back to A (except for those that would be pushed to B in the next iteration). Then the same operations will be executed on the second least significant bit (the second, reading from right to left). And ect.. Until the last bit of the number with the highest "binary length" is processed. 
 
 And the list is finally sorted, without comparing any numbers. This specific functioning allows the Radix function to always do exactly the same number of operations if the number of elements stays the same (and using the index method).
 

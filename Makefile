@@ -26,7 +26,8 @@ SRCS =	src/main.c	\
 	src/algo/select_sort.c \
 	src/algo/complex/complex_sort.c \
 	src/algo/medium/medium_sort.c \
-	src/algo/optimized_rotations.c \
+	src/algo/optimized_rotations_a.c \
+	src/algo/optimized_rotations_b.c \
 	src/bench/display_bench.c 
 
 SRCS_BONUS = 	src_bonus/checker.c \
@@ -42,7 +43,8 @@ SRCS_BONUS = 	src_bonus/checker.c \
 				src/algo/select_sort.c \
 				src/algo/complex/complex_sort.c \
 				src/algo/medium/medium_sort.c \
-				src/algo/optimized_rotations.c \
+				src/algo/optimized_rotations_a.c \
+				src/algo/optimized_rotations_b.c \
 				src/bench/display_bench.c
 
 OBJS = ${SRCS:.c=.o}
