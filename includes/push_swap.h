@@ -6,7 +6,7 @@
 /*   By: ayteyssi <ayteyssi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 08:15:27 by yghergho          #+#    #+#             */
-/*   Updated: 2026/02/05 11:54:18 by ayteyssi         ###   ########.fr       */
+/*   Updated: 2026/02/10 13:43:24 by ayteyssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	rotate_b(t_stack **stack_b, int to_find1, int to_find2, t_bench *bench);
 void	rotate_a(t_stack **stack_a, int min, int size_bucket, t_bench *bench);
 
 // Select right algo functions
-int		select_ad(double disorder);
+int		select_ad(double disorder, int lst_size);
 int		is_sorted(t_stack **stack_a);
 void	select_sort(t_stack **stack_a, t_config *config);
 
@@ -80,7 +80,7 @@ int		process_args(int ac, char **av, t_stack **stack);
 int		has_syntax_error(char *str);
 
 // Bench functions
-void	display_bench(t_bench *bench, double disorder, char mode);
+void	display_bench(t_bench *bench, double disorder, int lst_size, char mode);
 
 // Utils
 void	free_stack(t_stack **stack);

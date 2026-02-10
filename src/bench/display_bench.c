@@ -6,7 +6,7 @@
 /*   By: ayteyssi <ayteyssi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 12:33:31 by yghergho          #+#    #+#             */
-/*   Updated: 2026/02/05 16:27:29 by ayteyssi         ###   ########.fr       */
+/*   Updated: 2026/02/10 13:43:58 by ayteyssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static	void	ft_put_percentage(double val, int fd)
 	ft_putstr_fd("%", fd);
 }
 
-static	char	*mode_adaptive(char mode_u, double disorder)
+static	char	*mode_adaptive(char mode_u, double disorder, int lst_size)
 {
 	char	mode;
 	int		level;
@@ -41,7 +41,7 @@ static	char	*mode_adaptive(char mode_u, double disorder)
 		return ("Complex / (O(n log n))");
 	if (mode == 'a')
 	{
-		level = select_ad(disorder);
+		level = select_ad(disorder, lst_size);
 		if (level == 1)
 			return ("Adaptive / (O(n^2))");
 		if (level == 2)
@@ -93,13 +93,13 @@ void	display_operations(t_bench *bench)
 	ft_putstr_fd("\n", 2);
 }
 
-void	display_bench(t_bench *bench, double disorder, char mode)
+void	display_bench(t_bench *bench, double disorder, int lst_size, char mode)
 {
 	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_put_percentage(disorder * 100, 2);
 	ft_putstr_fd("\n", 2);
 	ft_putstr_fd("[bench] strategy: ", 2);
-	ft_putstr_fd(mode_adaptive(mode, disorder), 2);
+	ft_putstr_fd(mode_adaptive(mode, disorder, lst_size), 2);
 	ft_putstr_fd("\n", 2);
 	ft_putstr_fd("[bench] total_ops: ", 2);
 	ft_putnbr_fd(get_total_op(bench), 2);

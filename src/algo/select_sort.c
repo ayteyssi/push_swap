@@ -1,26 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   select_algo.c                                      :+:      :+:    :+:   */
+/*   select_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ayteyssi <ayteyssi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:42:49 by yghergho          #+#    #+#             */
-/*   Updated: 2026/01/29 11:45:12 by ayteyssi         ###   ########.fr       */
+/*   Updated: 2026/02/10 13:43:06 by ayteyssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	select_ad(double disorder)
+int	select_ad(double disorder, int lst_size)
 {
-	if (disorder < 0.2)
+	if (disorder < 0.2 || lst_size < 65)
 		return (1);
-	if (disorder < 0.5)
+	if (disorder < 0.5 || lst_size < 200)
 		return (2);
-	if (disorder >= 0.5)
-		return (3);
-	return (0);
+	return (3);
 }
 
 int	is_sorted(t_stack **stack)
@@ -85,11 +83,13 @@ void	select_sort(t_stack **stack_a, t_config *config)
 	t_stack	*stack_b;
 	t_bench	bench;
 	double	disorder;
+	int		lst_size;
 	int		adaptive;
 
 	stack_b = NULL;
+	lst_size = ft_lstsize(*stack_a);
 	disorder = compute_disorder(stack_a);
-	adaptive = select_ad(disorder);
+	adaptive = select_ad(disorder, lst_size);
 	init_bench(&bench);
 	if (config->mode == 's' || (config->mode == 'a' && adaptive == 1))
 		simple_sort(stack_a, &stack_b, &bench);
@@ -98,5 +98,5 @@ void	select_sort(t_stack **stack_a, t_config *config)
 	if (config->mode == 'c' || (config->mode == 'a' && adaptive == 3))
 		complex_sort(stack_a, &stack_b, &bench);
 	if (config->is_bench)
-		display_bench(&bench, disorder, config->mode);
+		display_bench(&bench, disorder, lst_size, config->mode);
 }
