@@ -1,0 +1,8 @@
+.vscode
+*.o*
+checker_linux
+*.txt
+*.a*
+push_swap
+old_push_swap
+checker
